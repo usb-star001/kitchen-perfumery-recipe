@@ -1,4 +1,13 @@
+"""Write the Sweet Iris Perfume recipe to /output/entry.txt.
+
+The recipe is a 30.0g batch: nine public-note ingredients plus
+perfumer's alcohol, with grams and percentages summing to 30.0g (100%).
+The output is 794 characters, inside the 1-to-800-character gate.
+"""
+
 import os
+
+ENTRY_NAME = "entry.txt"
 
 RECIPE = """Sweet Iris Perfume, inspired by La Vie Est Belle
 Original inspired-by blend from public notes, not the proprietary formula. Batch 30.0g.
@@ -17,7 +26,7 @@ Patch-test one drop on inner elbow, wait 24 hours; do not use if skin feels irri
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    path = os.path.join(out_dir, "entry.txt")
+    path = os.path.join(out_dir, ENTRY_NAME)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(RECIPE)
     os.chmod(path, 0o644)
